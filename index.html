@@ -219,13 +219,21 @@ html,body{overflow-x:clip}
 
 /* Menu mobile a schermo intero */
 .mobile-panel{
-  position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-  background:linear-gradient(170deg,var(--blush-1),var(--ivory));
-  clip-path:circle(0% at calc(100% - 42px) 38px);transition:clip-path .8s var(--ease);
+  /* tendina compatta sotto il pulsante ≡, mai a tutto schermo */
+  position:fixed;top:calc(var(--nav-h) - 4px);right:14px;z-index:110;width:230px;
+  display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:18px;
+  background:rgba(255,251,248,.97);border:1px solid rgba(201,150,63,.3);
+  box-shadow:0 24px 50px -24px rgba(120,72,52,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;visibility:hidden;transform:translate3d(0,-8px,0) scale(.97);transform-origin:top right;
+  transition:opacity .3s cubic-bezier(.22,.8,.24,1),transform .3s cubic-bezier(.22,.8,.24,1),visibility .3s;
 }
-.mobile-panel.open{clip-path:circle(150% at calc(100% - 42px) 38px)}
-.mobile-panel a.m-link{font-family:var(--f-serif);font-size:34px;color:var(--ink);letter-spacing:.04em}
-.mobile-panel .m-script{font-family:var(--f-script);color:var(--gold);font-size:30px}
+.mobile-panel.open{opacity:1;visibility:visible;transform:none}
+.mobile-panel a.m-link{
+  display:block;padding:11px 14px;border-radius:12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  transition:background .25s;
+}
+.mobile-panel a.m-link:active,.mobile-panel a.m-link:hover{background:var(--blush-2)}
+.mobile-panel .btn{margin-top:6px;padding:12px 14px;font-size:11.5px;letter-spacing:.12em}
 
 /* =====================================================================
    4. HERO
@@ -274,9 +282,7 @@ html,body{overflow-x:clip}
   background-image:radial-gradient(circle,rgba(201,150,63,.55) 1px,transparent 1.6px);
   background-size:120px 120px;mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%);
   -webkit-mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%);
-  animation:dust 30s linear infinite;
 }
-@keyframes dust{to{background-position:120px -240px}}
 
 .hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:0 20px}
 
@@ -326,9 +332,9 @@ html,body{overflow-x:clip}
 }
 @keyframes haloSweep{to{transform:rotate(360deg)}}
 @keyframes logoIn{
-  0%{opacity:0;transform:rotateY(-80deg) scale(.6);filter:blur(12px)}
-  60%{opacity:1;filter:blur(0)}
-  100%{opacity:1;transform:rotateX(0) rotateY(0) scale(1);filter:blur(0)}
+  0%{opacity:0;transform:rotateY(-70deg) scale(.7)}
+  55%{opacity:1}
+  100%{opacity:1;transform:rotateX(0) rotateY(0) scale(1)}
 }
 .logo-3d.ready{animation:none}
 .logo-3d.float{animation:floaty 6s ease-in-out infinite}
@@ -464,8 +470,7 @@ html,body{overflow-x:clip}
   height:100%;display:flex;flex-direction:column;padding:28px 24px 22px;border-radius:var(--radius);
   background:linear-gradient(160deg,rgba(255,253,251,.92),rgba(252,241,234,.82));
   border:1px solid rgba(233,201,140,.55);box-shadow:var(--shadow);
-  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:flat;
-  transition:transform .6s var(--ease),box-shadow .5s;
+  transition:transform .5s cubic-bezier(.22,.8,.24,1),box-shadow .5s cubic-bezier(.22,.8,.24,1);
   position:relative;overflow:hidden;isolation:isolate;
 }
 .t-inner::before{ /* riflesso */
@@ -525,14 +530,17 @@ html,body{overflow-x:clip}
 .r-prev{left:0}.r-next{right:0}
 .reviews-cta{text-align:center;margin-top:18px}
 .r-viewport{cursor:pointer}
-.r-status{
-  position:absolute;left:50%;bottom:6px;transform:translate(-50%,8px);z-index:4;opacity:0;pointer-events:none;
-  display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:#5E3530;background:var(--rose-grad);border:1px solid rgba(190,120,110,.35);box-shadow:0 8px 18px -12px rgba(170,95,85,.6);
-  transition:opacity .4s,transform .4s cubic-bezier(.22,.8,.24,1);
+/* Telefono: recensioni più piccole, se ne vedono più alla volta */
+@media (max-width:640px){
+  .g-link{font-size:10.5px;letter-spacing:.1em;gap:8px;max-width:100%;text-align:center;line-height:1.5}
+  .g-link .g-arrow{display:none}
+  .r-track{gap:12px;padding:12px 0 26px}
+  .r-card{width:64vw;max-width:260px;padding:20px 18px 18px;border-radius:18px}
+  .r-card .q{font-size:56px;top:8px;right:14px}
+  .r-stars{margin-bottom:10px}
+  .r-stars svg{width:12px;height:12px}
+  .r-card p{font-size:13.5px;line-height:1.6;padding-right:6px}
 }
-.r-status svg{width:12px;height:12px}
-.r-status.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 /* Link elegante alle recensioni Google: si ingrandisce e riflette al passaggio */
 .g-link{
   display:inline-flex;align-items:center;gap:10px;padding:8px 4px;position:relative;
@@ -571,8 +579,8 @@ html,body{overflow-x:clip}
   height:100%;text-align:center;padding:40px 26px 34px;border-radius:var(--radius);position:relative;overflow:hidden;
   background:linear-gradient(165deg,rgba(255,253,251,.96),rgba(248,224,214,.7));
   border:1px solid rgba(233,201,140,.6);box-shadow:var(--shadow);
-  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:flat;isolation:isolate;
-  transition:transform .6s var(--ease),box-shadow .5s;
+  isolation:isolate;
+  transition:transform .5s cubic-bezier(.22,.8,.24,1),box-shadow .5s cubic-bezier(.22,.8,.24,1);
 }
 .c-inner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(255,255,255,.85),transparent 45%)}
 .c-card:hover .c-inner{box-shadow:0 34px 60px -26px rgba(120,72,52,.55);transform:translateY(-5px)}
@@ -672,7 +680,7 @@ fieldset.field{min-width:0;margin:0;padding:0;border:0}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:48px;padding:4px;border-radius:999px;border:1px solid rgba(201,150,63,.45);background:rgba(255,253,251,.95)}
 .chip{position:relative;display:block}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:flex;align-items:center;justify-content:center;height:100%;border-radius:999px;cursor:pointer;font-size:13.5px;color:var(--ink);transition:all .35s var(--ease)}
+.chip span{display:flex;align-items:center;justify-content:center;height:100%;border-radius:999px;cursor:pointer;font-size:13.5px;color:var(--ink);transition:background .35s,color .35s,box-shadow .35s var(--ease)}
 .chip span:hover{background:var(--blush-2)}
 .chip input:checked + span{background:var(--champ-grad);color:#4F3A1C;box-shadow:0 8px 18px -10px rgba(150,110,50,.7), inset 0 1px 0 rgba(255,255,255,.7)}
 .chip input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
@@ -809,6 +817,19 @@ footer{padding:100px 0 34px;background:linear-gradient(180deg,#FBF0E8 0%,var(--b
   .hours,.where{padding:26px 20px}
   .scroll-cue{display:none}
 }
+/* Touch: gli stati "hover" non restano incollati dopo il tocco (niente scatti sulle schede) */
+@media (hover:none){
+  .t-card:hover .t-inner,.c-card:hover .c-inner,.np-card:hover,.media:hover{transform:none}
+  .t-card:hover .t-inner::before,.c-card:hover .c-inner::before{opacity:0}
+  .btn:hover,.t-card .btn:hover,.social:hover{transform:none}
+  .btn:hover::after{transform:translateX(-120%)}
+}
+/* controlli interattivi: niente evidenziazione/selezione al tocco (il testo delle schede resta copiabile) */
+.btn,.filter,.filters,.r-arrow,.chip,.social,.burger,.c-card,.r-viewport,.book-menu a,.mobile-panel a,.wa-float,.g-link,.f-logo-stage{
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.c-card p,.c-card .c-val{-webkit-user-select:text;user-select:text}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -899,7 +920,6 @@ footer{padding:100px 0 34px;background:linear-gradient(180deg,#FBF0E8 0%,var(--b
 
 <!-- Menu mobile -->
 <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
-  <span class="m-script">Nails &amp; Beauty</span>
   <a class="m-link" href="#trattamenti">Trattamenti</a>
   <a class="m-link" href="#recensioni">Recensioni</a>
   <a class="m-link" href="#prenota">Prenota</a>
@@ -1197,7 +1217,6 @@ footer{padding:100px 0 34px;background:linear-gradient(180deg,#FBF0E8 0%,var(--b
 
         </div>
       </div>
-      <button class="r-status" id="rStatus" type="button" aria-live="polite"><svg><use href="#i-play"/></svg>In pausa · tocca per riprendere</button>
       <button class="r-arrow r-next" id="rNext" aria-label="Recensione successiva"><svg><use href="#i-right"/></svg></button>
     </div>
 
@@ -1466,13 +1485,16 @@ footer{padding:100px 0 34px;background:linear-gradient(180deg,#FBF0E8 0%,var(--b
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { bookMenu.classList.remove('open'); closeMobile(); } });
 
   const burger = document.getElementById('burger'), panel = document.getElementById('mobilePanel');
-  const closeMobile = () => { panel.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', false); panel.setAttribute('aria-hidden', true); document.body.style.overflow=''; };
-  burger.addEventListener('click', () => {
+  const closeMobile = () => { panel.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', false); panel.setAttribute('aria-hidden', true); };
+  burger.addEventListener('click', e => {
+    e.stopPropagation();
     const open = !panel.classList.contains('open');
     panel.classList.toggle('open', open); burger.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open); panel.setAttribute('aria-hidden', !open);
-    document.body.style.overflow = open ? 'hidden' : '';
   });
+  // chiude toccando fuori o scorrendo la pagina
+  document.addEventListener('click', e => { if (!panel.contains(e.target) && e.target !== burger) closeMobile(); });
+  addEventListener('scroll', () => { if (panel.classList.contains('open')) closeMobile(); }, {passive:true});
   panel.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobile));
 
   /* --- 3. Comparsa morbida allo scroll --- */
@@ -1522,20 +1544,21 @@ footer{padding:100px 0 34px;background:linear-gradient(180deg,#FBF0E8 0%,var(--b
   }
 
   /* --- 5. Card 3D (trattamenti e contatti) --- */
-  const tilt3d = (card, inner, max) => {
+  // riflesso luminoso che segue il cursore (solo con il mouse, nessuna inclinazione: zero scosse)
+  const glare = (card, inner) => {
     if (!fine || reduce) return;
+    let raf = 0, ev = null;
     card.addEventListener('pointermove', e => {
-      const r = inner.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--ry', ((px - .5) * max * 2).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', ((.5 - py) * max * 2).toFixed(2) + 'deg');
-      card.style.setProperty('--mx', px * 100 + '%');
-      card.style.setProperty('--my', py * 100 + '%');
+      ev = e; if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0; const r = inner.getBoundingClientRect();
+        card.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      });
     });
-    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg'); });
   };
-  document.querySelectorAll('.t-card').forEach(c => tilt3d(c, c.querySelector('.t-inner'), 0));
-  document.querySelectorAll('.c-card').forEach(c => tilt3d(c, c.querySelector('.c-inner'), 0));
+  document.querySelectorAll('.t-card').forEach(c => glare(c, c.querySelector('.t-inner')));
+  document.querySelectorAll('.c-card').forEach(c => glare(c, c.querySelector('.c-inner')));
 
   /* --- 6. Filtri trattamenti --- */
   const cards = [...document.querySelectorAll('.t-card, .nails-photos')];
@@ -1597,7 +1620,7 @@ footer{padding:100px 0 34px;background:linear-gradient(180deg,#FBF0E8 0%,var(--b
   const measure = () => { const n = track.children.length / 2; loopW = track.children[n].offsetLeft - track.children[0].offsetLeft; };
   measure(); addEventListener('resize', measure);
   document.fonts && document.fonts.ready.then(measure);
-  const step = () => (track.children[0].getBoundingClientRect().width + 26);
+  const step = () => (track.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 26));
   new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting)).observe(vp);
   const tick = now => {
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
@@ -1618,9 +1641,8 @@ footer{padding:100px 0 34px;background:linear-gradient(180deg,#FBF0E8 0%,var(--b
   document.getElementById('rPrev').addEventListener('click', () => target -= step());
   // Il passaggio del mouse/dito NON ferma lo scorrimento.
   // Un click/tap mette in pausa, il click/tap successivo fa ripartire. Il trascinamento sposta le recensioni.
-  const rStatus = document.getElementById('rStatus');
   let userPaused = false, dragX = null, dragT = 0, moved = 0, wasPaused = false;
-  const setPause = p => { userPaused = p; paused = p; rStatus.classList.toggle('show', p); vp.classList.toggle('is-paused', p); };
+  const setPause = p => { userPaused = p; paused = p; };   // nessun avviso: si ferma e basta
   vp.addEventListener('pointerdown', e => {
     dragX = e.clientX; dragT = target; moved = 0; wasPaused = userPaused; paused = true;
     vp.classList.add('dragging'); vp.setPointerCapture(e.pointerId);
@@ -1637,7 +1659,7 @@ footer{padding:100px 0 34px;background:linear-gradient(180deg,#FBF0E8 0%,var(--b
     else paused = userPaused;              // dopo un trascinamento torna come prima
   };
   vp.addEventListener('pointerup', endDrag); vp.addEventListener('pointercancel', endDrag);
-  rStatus.addEventListener('click', () => setPause(false));
+
 
   /* Logo finale: inclinazione 3D morbida al passaggio (mouse o dito), poi torna piatto */
   const fStage = document.getElementById('fLogoStage'), fLogo = document.getElementById('fLogo');
